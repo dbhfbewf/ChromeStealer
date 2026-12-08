@@ -1,5 +1,6 @@
 import os
 import json
+import requests
 import base64
 import sqlite3
 import win32crypt
